@@ -93,4 +93,4 @@ The auth service also needs `serviceAccountKey.json` from Firebase in `backend/s
 
 ## Author
 
-[Kavya Agarwal](https://github.com/Kavyaagarwal0008)
+[Kavya Agarwal](https://github.com/Kavyaagarwal0008) || GL Bajaj Institute of Technology and Management 
