@@ -1,4 +1,4 @@
-FROM node
+FROM node:24-slim
 
 WORKDIR /app
 
@@ -15,6 +15,8 @@ COPY services/resume ./services/resume
 COPY shared ./shared
 
 WORKDIR /app/services/resume
+
+RUN mkdir -p uploads
 
 EXPOSE 8002
 

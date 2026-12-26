@@ -1,0 +1,121 @@
+services:
+  - type: web
+    name: interviewai-gateway
+    runtime: docker
+    region: singapore
+    plan: free
+    dockerContext: ./backend
+    dockerfilePath: ./backend/gateway/Dockerfile
+    envVars:
+      - key: PORT
+        value: "8000"
+      - key: GATEWAY_SECRET
+        generateValue: true
+      - key: REDIS_URL
+        sync: false
+      - key: FRONTEND_URL
+        sync: false
+      - key: AUTH_SERVICE_URL
+        sync: false
+      - key: RESUME_SERVICE_URL
+        sync: false
+      - key: INTERVIEW_SERVICE_URL
+        sync: false
+      - key: ROADMAP_SERVICE_URL
+        sync: false
+      - key: BILLING_SERVICE_URL
+        sync: false
+
+  - type: web
+    name: interviewai-auth
+    runtime: docker
+    region: singapore
+    plan: free
+    dockerContext: ./backend
+    dockerfilePath: ./backend/services/auth/Dockerfile
+    envVars:
+      - key: PORT
+        value: "8001"
+      - key: REDIS_URL
+        sync: false
+      - key: MONGODB_URL
+        sync: false
+
+  - type: web
+    name: interviewai-resume
+    runtime: docker
+    region: singapore
+    plan: free
+    dockerContext: ./backend
+    dockerfilePath: ./backend/services/resume/Dockerfile
+    envVars:
+      - key: PORT
+        value: "8002"
+      - key: REDIS_URL
+        sync: false
+      - key: MONGODB_URL
+        sync: false
+      - key: GATEWAY_SECRET
+        fromService: { type: web, name: interviewai-gateway, envVarKey: GATEWAY_SECRET }
+
+  - type: web
+    name: interviewai-interview
+    runtime: docker
+    region: singapore
+    plan: free
+    dockerContext: ./backend
+    dockerfilePath: ./backend/services/interview/Dockerfile
+    envVars:
+      - key: PORT
+        value: "8003"
+      - key: REDIS_URL
+        sync: false
+      - key: MONGODB_URL
+        sync: false
+      - key: GATEWAY_SECRET
+        fromService: { type: web, name: interviewai-gateway, envVarKey: GATEWAY_SECRET }
+
+  - type: web
+    name: interviewai-roadmap
+    runtime: docker
+    region: singapore
+    plan: free
+    dockerContext: ./backend
+    dockerfilePath: ./backend/services/roadmap/Dockerfile
+    envVars:
+      - key: PORT
+        value: "8004"
+      - key: REDIS_URL
+        sync: false
+      - key: MONGODB_URL
+        sync: false
+      - key: GATEWAY_SECRET
+        fromService: { type: web, name: interviewai-gateway, envVarKey: GATEWAY_SECRET }
+
+  - type: web
+    name: interviewai-billing
+    runtime: docker
+    region: singapore
+    plan: free
+    dockerContext: ./backend
+    dockerfilePath: ./backend/services/billing/Dockerfile
+    envVars:
+      - key: PORT
+        value: "8005"
+      - key: REDIS_URL
+        sync: false
+      - key: MONGODB_URL
+        sync: false
+      - key: GATEWAY_SECRET
+        fromService: { type: web, name: interviewai-gateway, envVarKey: GATEWAY_SECRET }
+
+  - type: web
+    name: interviewai-frontend
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
