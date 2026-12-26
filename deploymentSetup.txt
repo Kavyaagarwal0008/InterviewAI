@@ -1,0 +1,49 @@
+Docker Files => For each microservice there will be an Docker Image Generated
+
+ECR Docker => TO store images in AWS 
+
+ECS Docker => Manages and Run containers/tasks 
+
+ECS Cluster => Logically organise multiple services / tasks
+
+VPC => Private Network in AWS 
+
+Subnets => In VPC resources are kept under different Network Zones 
+
+Security Group => Who access which port/service , how controlled
+
+ALB => Receives incoming request from Internet and send to ECS service
+
+Target Group => Tell ALB that to which ECS task/container request need to be send 
+
+Gateway => 
+    {
+        /api/auth
+        /api/chat
+        /api/agent
+        /api/billing    
+    } ko respective microservice pr route krta ha 
+
+
+Docker Files 
+    |
+    | Docker Build
+    |
+    |
+Docker Images 
+    |
+    | Docker Push
+    |
+    |
+AWS ECR
+    |
+    | Pull Image
+    |
+    |
+ECS Cluster
+    |
+    |__ Gateway Task
+    |__ Auth Task
+    |__ Chat Task
+    |__ Agent Task
+    |__ Billing Task
